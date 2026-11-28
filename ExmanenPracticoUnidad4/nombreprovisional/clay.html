@@ -3,17 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nombre de juego de Jean Franco Juarez Lozano</title>
+    <title>Escapa del instituto - Jean Franco Juarez Lozano</title>
     <link rel="stylesheet" href="clay.css">
     <script src="clay.js" defer></script>
 </head>
 <body>
     <header>Práctica Unidad 4 - Jean Franco Juarez Lozano</header>
     <main>
-        <div></div>
-        <div></div>
-        <div></div>
+        <div id="presentacion">
+            <h1>Escapa del instituto</h1>
+            <p>Las clases han terminado y las puertas se han cerrado contigo dentro. Supera las tres salas para salir.</p>
+        </div>
+        
+        <div id="registro">
+            <form id="formulario-bienvenida">
+                <p>
+                    <label for="nombre-jugador">Nombre y apellido del alumno:</label>
+                    <input type="text" id="nombre-jugador" placeholder="Juan Aguilar" required>
+                </p>
+                <p>
+                    <label for="nombre-instituto">Nombre del instituto:</label>
+                    <input type="text" id="nombre-instituto" placeholder="Instituto San Martín" required>
+                </p>
+                <button type="submit">Comenzar</button>
+            </form>
+        </div>
+
+        <div id="dialogo">
+            <p id="mensaje"></p>
+        </div>
     </main>
-    <footer>Del segundo año del grado superior de DAW Bilingûe</footer>
+    <footer>Del segundo año del grado superior de DAW Bilingüe</footer>
 </body>
 </html>
