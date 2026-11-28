@@ -5,3 +5,5 @@ Vamos a ver si sale.
 GRRRRR ignorar esto.
 
 Inspirado de los juegos de inkagames.com
+
+Creoq ue solo podría ser un escape del instituto con algunos clues
