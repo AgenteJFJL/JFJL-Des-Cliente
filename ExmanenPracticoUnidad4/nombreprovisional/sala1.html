@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sala 1 - Escapa del instituto - Jean Franco Juarez Lozano</title>
+    <link rel="stylesheet" href="clay.css">
+    <script src="sala1.js" defer></script>
+</head>
+<body>
+    <header>Práctica Unidad 4 - Jean Franco Juarez Lozano</header>
+    <main>
+        <div id="escena">
+            <h1>Sala 1: El aula 🏫</h1>
+            <p id="dialogo"></p>
+        </div>
+
+        <div id="zona-mochila">
+            <h2>La mochila de Don Anselmo 🎒</h2>
+            <p>
+                <button id="btn-frontal">Abrir bolsillo frontal</button>
+                <button id="btn-lateral">Abrir bolsillo lateral</button>
+                <button id="btn-secreto">Abrir bolsillo secreto</button>
+            </p>
+            <p id="contenido"></p>
+
+            <div id="nota" hidden>
+                <p>Nota original: <span id="nota-original"></span></p>
+                <button id="btn-descifrar">Descifrar una copia de la nota</button>
+                <p>Copia descifrada: <span id="nota-copia"></span></p>
+            </div>
+        </div>
+
+        <div id="zona-puerta">
+            <h2>La puerta del aula 🚪</h2>
+            <form id="formulario-puerta">
+                <label for="codigo">Código de 4 dígitos:</label>
+                <input type="text" id="codigo" maxlength="4" required>
+                <button type="submit">Probar código</button>
+            </form>
+            <p id="mensaje-puerta"></p>
+            <button id="btn-reiniciar">Reiniciar sala</button>
+        </div>
+    </main>
+    <footer>Del segundo año del grado superior de DAW Bilingüe</footer>
+</body>
+</html>
