@@ -5,7 +5,7 @@ const instituto = localStorage.getItem("instituto");
 
 // Si el jugador no pasó por la bienvenida, lo mandamos de vuelta
 if (!nombre || !apellido || !instituto) {
-    window.location.href = "index.html";
+    window.location.href = "clay.html";
 }
 
 // 1. OBJETO PRINCIPAL: la mochila

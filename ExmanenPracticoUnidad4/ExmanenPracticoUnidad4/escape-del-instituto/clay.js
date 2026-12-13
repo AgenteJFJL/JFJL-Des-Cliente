@@ -32,7 +32,7 @@ formulario.addEventListener("submit", (event) => {
         // Pasamos a la Sala 1
         window.location.href = "sala1.html";
     } catch (error) {
-        // Sii algo falla, mostramos el mensaje del error
+        // Si algo falla, mostramos el mensaje del error
         mensaje.textContent = error.message;
     }
 });

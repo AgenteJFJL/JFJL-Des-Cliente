@@ -68,5 +68,5 @@ btnNuevaPartida.addEventListener("click", () => {
     ["nombre", "apellido", "instituto", "sala1", "sala2", "sala3"].forEach((clave) => {
         localStorage.removeItem(clave);
     });
-    window.location.href = "index.html";
+    window.location.href = "clay.html";
 });
