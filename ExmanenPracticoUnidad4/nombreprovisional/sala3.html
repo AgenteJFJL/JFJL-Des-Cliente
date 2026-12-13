@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sala 3 - Escapa del instituto - Jean Franco Juarez Lozano</title>
+    <link rel="stylesheet" href="clay.css">
+    <script type="module" src="sala3.js"></script>
+</head>
+<body>
+    <header>Práctica Unidad 4 - Jean Franco Juarez Lozano</header>
+    <main>
+        <div id="escena">
+            <h1>Sala 3: El servidor del instituto 🖥️</h1>
+            <p id="dialogo"></p>
+        </div>
+
+        <div id="zona-servidor">
+            <h2>El servidor 🖥️</h2>
+            <p>📝 Post-it amarillo pegado en la pantalla: "La contraseña es la palabra de la biblioteca seguida del código del aula, todo junto y sin espacios."</p>
+            <form id="formulario-sesion">
+                <label for="contrasena">Contraseña:</label>
+                <input type="text" id="contrasena" required>
+                <button type="submit">Iniciar sesión</button>
+            </form>
+            <p>Intentos restantes: <span id="intentos"></span></p>
+            <p id="mensaje-sesion"></p>
+        </div>
+
+        <div id="zona-salida">
+            <h2>La puerta principal 🚪</h2>
+            <button id="btn-abrir" hidden>Abrir puerta principal</button>
+            <p id="mensaje-final"></p>
+            <button id="btn-reiniciar">Reiniciar sala</button>
+            <button id="btn-nueva-partida" hidden>Jugar otra vez</button>
+        </div>
+    </main>
+    <footer>Del segundo año del grado superior de DAW Bilingüe</footer>
+</body>
+</html>
