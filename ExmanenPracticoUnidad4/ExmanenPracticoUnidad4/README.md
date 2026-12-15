@@ -1,4 +1,4 @@
-EL JUEGOI ES UN ESCAPE DEL ISNTITUTO, ESTILIZADO en su totalidad con CLaude
+
 Escape del instituto
 
 Pequeño juego de escape room hecho con HTML, CSS y JavaScript puro para el examen práctico de la Unidad 4 (Desarrollo web en entorno cliente, 2.º DAW Bilingüe).
