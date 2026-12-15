@@ -3,7 +3,7 @@ Escape del instituto
 
 Pequeño juego de escape room hecho con HTML, CSS y JavaScript puro para el examen práctico de la Unidad 4 (Desarrollo web en entorno cliente, 2.º DAW Bilingüe).
 
-Eres un alumno encerrado en tu instituto. Para salir tienes que superar tres salas: la mochila, la biblioteca y el ordenador de la sala de profesores. El estilo visual se inspira en el arte de Bendy and the Ink Machine (mostaza, sepia y negro, con manchas de tinta).
+Eres un alumno encerrado en tu instituto. Para salir tienes que superar tres salas: la mochila, la biblioteca y el ordenador de la sala de profesores. El estilo visual se 
 
 Inspirado en los juegos de inkagames.com.
 

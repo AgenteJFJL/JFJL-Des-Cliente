@@ -6,14 +6,22 @@
     --marron: #7a4d12;
     --mostaza: #e2a82a;
     --mostaza-clara: #f0c85a;
+    --mostaza-oscura: #b9811b;
     --papel: #f3e3b5;
+    --papel-claro: #f8ecc4;
     --papel-oscuro: #e4cd90;
     --oxido: #a3321c;
+    --oliva: #5f6b2c;
+    --postit: #f6d95b;
 }
 
 /* 2. Lo básico de la página */
 * {
     box-sizing: border-box;
+}
+
+html {
+    scrollbar-color: var(--mostaza) var(--tinta);
 }
 
 body {
@@ -27,7 +35,7 @@ body {
     background:
         radial-gradient(ellipse at center, transparent 45%, rgba(13, 10, 7, 0.7) 100%),
         repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.05) 0 2px, transparent 2px 6px),
-        linear-gradient(180deg, var(--mostaza) 0%, #b9811b 60%, var(--marron) 100%);
+        linear-gradient(180deg, var(--mostaza) 0%, var(--mostaza-oscura) 60%, var(--marron) 100%);
 }
 
 ::selection {
@@ -37,6 +45,12 @@ body {
 
 /* Los elementos con el atributo hidden deben seguir ocultos */
 [hidden] {
+    display: none !important;
+}
+
+/* Si un texto está vacío, no se ve (también si otra regla le da display) */
+p:empty,
+span:empty {
     display: none !important;
 }
 
@@ -50,6 +64,7 @@ header {
     text-align: center;
     text-transform: uppercase;
     letter-spacing: 2px;
+    text-shadow: 0 0 14px rgba(226, 168, 42, 0.35);
     font-family: "Cooper Black", "Rockwell Extra Bold", Georgia, serif;
 }
 
@@ -66,13 +81,14 @@ header::after {
 
 /* 4. Pie de página */
 footer {
-    margin-top: 48px;
+    margin-top: 56px;
     padding: 22px 20px;
     text-align: center;
     background: var(--tinta);
     color: var(--mostaza);
     border-top: 6px double var(--mostaza);
     font-family: Georgia, serif;
+    font-size: 0.95rem;
     letter-spacing: 1px;
 }
 
@@ -84,19 +100,31 @@ main {
     margin: 76px auto 0;
     padding: 0 16px;
     display: grid;
-    gap: 34px;
+    gap: 38px;
 }
 
 main > div {
     position: relative;
     padding: 22px 26px;
-    background: radial-gradient(circle at 25% 15%, #f8ecc4, var(--papel) 55%, var(--papel-oscuro));
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .05 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+        radial-gradient(circle at 25% 15%, var(--papel-claro), var(--papel) 55%, var(--papel-oscuro));
     border: 4px solid var(--tinta);
     border-radius: 6px;
     box-shadow: 8px 8px 0 var(--tinta);
+    animation: aparecer 0.5s ease-out both;
 }
 
-/* Cinta adhesiva decorativa */
+main > div:nth-child(2) { animation-delay: 0.08s; }
+main > div:nth-child(3) { animation-delay: 0.16s; }
+main > div:nth-child(4) { animation-delay: 0.24s; }
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+}
+
+/* Cinta adhesiva decorativa (a la izquierda en los carteles impares) */
 main > div::before {
     content: "";
     position: absolute;
@@ -107,6 +135,13 @@ main > div::before {
     background: rgba(226, 168, 42, 0.9);
     border: 2px solid var(--tinta);
     transform: rotate(-3deg);
+}
+
+/* ...y a la derecha en los pares, para que no se vea todo igual */
+main > div:nth-child(even)::before {
+    left: auto;
+    right: 26px;
+    transform: rotate(3deg);
 }
 
 /* Excepción: la zona de errores de la portada no es un cartel */
@@ -127,12 +162,14 @@ h2 {
     font-family: "Cooper Black", "Rockwell Extra Bold", Georgia, serif;
     text-transform: uppercase;
     color: var(--tinta);
+    text-wrap: balance;
 }
 
 h1 {
     margin: 0 0 14px;
     font-size: clamp(2rem, 6vw, 3.4rem);
     line-height: 1.05;
+    letter-spacing: 1px;
     text-shadow: 3px 3px 0 var(--mostaza);
     animation: parpadeo 6s infinite;
 }
@@ -141,11 +178,13 @@ h2 {
     margin: 0 0 14px;
     padding-bottom: 8px;
     font-size: 1.5rem;
+    letter-spacing: 0.5px;
     border-bottom: 4px solid var(--mostaza);
 }
 
 p {
     line-height: 1.55;
+    text-wrap: pretty;
 }
 
 /* Parpadeo de proyector antiguo */
@@ -157,7 +196,10 @@ p {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    h1 { animation: none; }
+    h1,
+    main > div {
+        animation: none;
+    }
 }
 
 /* 7. Textos del juego */
@@ -172,6 +214,18 @@ p {
     font-style: italic;
 }
 
+#escena #dialogo::before {
+    content: "Narrador";
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.75rem;
+    font-style: normal;
+    font-weight: bold;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--mostaza);
+}
+
 /* Mensajes y resultados */
 #contenido,
 #mensaje,
@@ -183,33 +237,47 @@ p {
     background: var(--sepia);
     color: var(--papel);
     border-left: 8px solid var(--oxido);
+    overflow-wrap: anywhere;
 }
 
-/* Datos que van cambiando */
+/* Datos que van cambiando: cada uno es una "etiqueta" negra.
+   inline-block hace que, si el texto es largo, se parta dentro de su
+   caja y no se monte sobre la línea de arriba (sobre todo en móvil). */
 #nota-original,
 #nota-copia,
 #orden,
 #pistas,
 #revisados,
 #intentos {
-    padding: 2px 8px;
+    display: inline-block;
+    max-width: 100%;
+    padding: 3px 9px;
     background: var(--tinta);
     color: var(--mostaza-clara);
     border-radius: 3px;
     font-weight: bold;
+    line-height: 1.4;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
 }
 
-/* Si un texto está vacío, no se ve */
-p:empty,
-span:empty {
-    display: none;
-}
-
+/* La nota de la mochila: papel amarillento con borde discontinuo */
 #nota {
     margin-top: 16px;
-    padding: 14px;
+    padding: 14px 16px;
     background: rgba(226, 168, 42, 0.25);
     border: 3px dashed var(--tinta);
+}
+
+/* El post-it de la sala 3 (el párrafo justo debajo del título) */
+#zona-servidor h2 + p {
+    margin: 10px 0 24px;
+    padding: 14px 18px;
+    background: var(--postit);
+    box-shadow: 3px 5px 0 rgba(13, 10, 7, 0.35);
+    transform: rotate(-0.8deg);
+    font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+    font-size: 0.98rem;
 }
 
 /* 8. Formularios */
@@ -230,16 +298,23 @@ input[type="text"] {
     background: #fff6d8;
     border: 3px solid var(--tinta);
     border-radius: 4px;
+    transition: box-shadow 0.15s, background 0.15s;
 }
 
 input[type="text"]:focus {
     outline: 4px solid var(--mostaza);
     outline-offset: 2px;
     background: #fff;
+    box-shadow: 4px 4px 0 var(--tinta);
+}
+
+/* Solo se pinta de rojo cuando la persona ya ha tocado el campo */
+input[type="text"]:user-invalid {
+    border-color: var(--oxido);
 }
 
 ::placeholder {
-    color: #8a7650;
+    color: #76663f;
 }
 
 #codigo {
@@ -249,11 +324,38 @@ input[type="text"]:focus {
     letter-spacing: 0.4em;
 }
 
+/* En las puertas, el campo y su botón van en la misma fila.
+   Si no caben (móvil), el botón baja solo. */
+#formulario-puerta,
+#formulario-sesion {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+}
+
+#formulario-puerta label,
+#formulario-sesion label {
+    flex: 1 0 100%;
+    margin: 0;
+}
+
+#formulario-puerta input,
+#formulario-sesion input {
+    margin: 0;
+}
+
+#formulario-puerta button,
+#formulario-sesion button {
+    margin: 0;
+}
+
 /* 9. Botones */
 button {
     margin: 4px 8px 4px 0;
     padding: 10px 16px;
     font: inherit;
+    font-size: 0.95rem;
     font-weight: bold;
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -266,11 +368,6 @@ button {
     transition: transform 0.1s, box-shadow 0.1s, background 0.15s, color 0.15s;
 }
 
-button:hover {
-    background: var(--tinta);
-    color: var(--mostaza);
-}
-
 button:active {
     transform: translate(4px, 4px);
     box-shadow: 0 0 0 var(--tinta);
@@ -281,13 +378,20 @@ button:focus-visible {
     outline-offset: 2px;
 }
 
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
 #btn-reiniciar {
+    margin-top: 14px;
     background: var(--papel-oscuro);
+    font-size: 0.85rem;
 }
 
 #btn-abrir {
     padding: 14px 24px;
-    font-size: 1.3rem;
+    font-size: 1.25rem;
 }
 
 #btn-nueva-partida {
@@ -295,16 +399,38 @@ button:focus-visible {
     color: var(--mostaza);
 }
 
-#btn-nueva-partida:hover {
-    background: var(--mostaza);
-    color: var(--tinta);
+/* El hover solo en dispositivos con ratón: en el móvil, tras tocar un botón,
+   se quedaría "pegado" en negro. */
+@media (hover: hover) {
+    button:hover {
+        background: var(--tinta);
+        color: var(--mostaza);
+    }
+
+    #btn-nueva-partida:hover {
+        background: var(--mostaza);
+        color: var(--tinta);
+    }
+
+    #estanteria button:hover {
+        background: var(--marron);
+        color: #fff;
+        transform: translateX(8px);
+    }
+
+    #estanteria button:active {
+        transform: translate(4px, 4px);
+    }
 }
 
-/* 10. Estantería: cada libro es un lomo */
+/* 10. Estantería: cada libro es un lomo de un color distinto,
+   apoyados sobre una tabla de madera */
 #estanteria {
-    margin: 0 0 16px;
-    padding: 0;
+    margin: 0 0 18px;
+    padding: 0 0 12px;
     list-style: none;
+    border-bottom: 10px solid var(--marron);
+    box-shadow: 0 3px 0 var(--tinta);
 }
 
 #estanteria li {
@@ -316,14 +442,22 @@ button:focus-visible {
     margin: 0;
     text-align: left;
     text-transform: none;
+    letter-spacing: 0.5px;
     color: var(--papel);
     background: var(--sepia);
     border-left: 16px solid var(--oxido);
 }
 
-#estanteria button:hover {
-    background: var(--marron);
-    color: #fff;
+#estanteria li:nth-child(4n + 2) button {
+    border-left: 12px solid var(--mostaza);
+}
+
+#estanteria li:nth-child(4n + 3) button {
+    border-left: 20px solid var(--oliva);
+}
+
+#estanteria li:nth-child(4n) button {
+    border-left: 14px solid var(--marron);
 }
 
 /* 11. Pantallas pequeñas */
@@ -332,8 +466,16 @@ button:focus-visible {
         font-size: 0.85rem;
     }
 
+    main {
+        gap: 34px;
+    }
+
     main > div {
         padding: 20px 16px;
         box-shadow: 5px 5px 0 var(--tinta);
+    }
+
+    #estanteria button {
+        font-size: 0.9rem;
     }
 }
